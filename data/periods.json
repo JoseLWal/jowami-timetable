@@ -1,0 +1,9 @@
+{
+    "pd1": { "label": "Period 1", "time": "08:00AM - 08:50AM" },
+    "pd2": { "label": "Period 2", "time": "08:50AM - 09:40AM" },
+    "pd3": { "label": "Period 3", "time": "09:40AM - 10:30AM" },
+    "break": { "label": "RECESS", "time": "10:30AM - 11:20AM" },
+    "pd4": { "label": "Period 4", "time": "11:20AM - 12:10PM" },
+    "pd5": { "label": "Period 5", "time": "12:10PM - 01:00PM" },
+    "pd6": { "label": "Period 6", "time": "01:00PM - 01:50PM" }
+}

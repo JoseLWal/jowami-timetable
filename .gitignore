@@ -1,0 +1,13 @@
+# Ignore OS files
+.DS_Store
+Thumbs.db
+
+# Ignore IDE/project files
+.vscode/
+.idea/
+
+# Ignore Composer dependencies if any
+/vendor/
+
+# Ignore node modules if you use npm
+/node_modules/

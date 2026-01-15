@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>School Timetable</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+    table { border-collapse: collapse; margin-bottom: 40px; width: 100%; }
+    th, td { border: 1px solid #000000; padding: 4px; text-align: center; vertical-align: middle; }
+    th { background: #f0f0f0; font-size: 0.7em; }
+    .timetable-header { margin-block-start: 0; margin-block-end: 0; }
+    .subject { font-weight: bold; }
+    .period-label { font-weight: bold; font-size: 1em; }
+    .period-time { font-size: 0.7em; display: block; margin-top: 2px; color: #000000; }
+    .rotated { writing-mode: vertical-rl; transform: rotate(180deg); font-weight: bold; font-size: 0.75em; }
+    .break-cell { font-weight: bold; font-size: 1em; background: #f9f9f9; }
+    .merged-break { writing-mode: vertical-rl; transform: rotate(180deg); font-weight: bold; font-size: 1.1em; }
+
+    .print-block { page-break-before: always; }
+    .print-block:first-of-type { page-break-before: auto; }
+
+    .tabs { margin-bottom: 20px; }
+    .tab-button {
+      display: inline-block;
+      padding: 8px 16px;
+      margin-right: 8px;
+      background: #eee;
+      border: 1px solid #ccc;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .tab-button.active {
+      background: #ddd;
+      border-bottom: 2px solid #000;
+    }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    @media print {
+      .tabs, .print-title, .print-button { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <h1>School Timetable Viewer</h1>
+
+  <div class="tabs">
+    <span class="tab-button active" data-tab="daily">Daily</span>
+    <span class="tab-button" data-tab="classwise">Class</span>
+    <span class="tab-button" data-tab="teacherwise">Teacher</span>
+  </div>
+
+  <div id="daily" class="tab-content active"></div>
+  <div id="classwise" class="tab-content"></div>
+  <div id="teacherwise" class="tab-content"></div>
+
+  <script src="app.js"></script>
+  <script>
+    document.querySelectorAll('.tab-button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-button').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.classList.contains('print-button')) return;
+
+      const tabId = e.target.getAttribute('data-print-id');
+      const orientation = e.target.getAttribute('data-orientation');
+      const tab = document.getElementById(tabId);
+
+      const wrapper = document.createElement('div');
+      Array.from(tab.children).forEach(el => {
+        if (!el.classList.contains('print-title')) {
+          wrapper.appendChild(el.cloneNode(true));
+        }
+      });
+
+      const printWindow = window.open('', '', 'width=800,height=600');
+      printWindow.document.write(`
+        <html>
+          <head>
+            <title>Print Timetable</title>
+            <style>
+              @page { size: ${orientation}; margin: 20mm; }
+              body { font-family: sans-serif; padding: 20px; }
+              table { border-collapse: collapse; width: 100%; margin-bottom: 40px; }
+              th, td { border: 1px solid #000000; padding: 4px; text-align: center; vertical-align: middle; }
+              th { background: #f0f0f0; font-size: 0.75em; }
+              .timetable-header { margin-block-end: 0; }
+              .subject { font-weight: bold; font-size: 1em; }
+              .period-label { font-weight: bold; font-size: 0.9em; }
+              .period-time { font-size: 0.75em; display: block; margin-top: 2px; color: #000000; }
+              .rotated { writing-mode: vertical-rl; transform: rotate(180deg); font-weight: bold; font-size: 0.75em; }
+              .break-cell { font-weight: bold; font-size: 1em; background: #f9f9f9; }
+              .merged-break { writing-mode: vertical-rl; transform: rotate(180deg); font-weight: bold; font-size: 1.1em; }
+              .page-break { page-break-after: always; }
+            </style>
+          </head>
+          <body>
+            ${wrapper.innerHTML}
+          </body>
+        </html>
+      `);
+      printWindow.document.close();
+      printWindow.focus();
+      printWindow.print();
+      printWindow.close();
+    });
+  </script>
+</body>
+</html>

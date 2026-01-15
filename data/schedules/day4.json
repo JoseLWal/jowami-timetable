@@ -1,0 +1,50 @@
+{
+    "g4": {
+        "pd1": "g/sc",
+        "pd2": "drw",
+        "pd3": "phn",
+        "pd4": "math",
+        "pd5": "s/s",
+        "pd6": "eng"
+    },
+    "g5": {
+        "pd1": "math",
+        "pd2": "phn",
+        "pd3": "g/sc",
+        "pd4": "s/s",
+        "pd5": "eng",
+        "pd6": "math"
+    },
+    "g6": {
+        "pd1": "phn",
+        "pd2": "g/sc",
+        "pd3": "drw",
+        "pd4": "eng",
+        "pd5": "math",
+        "pd6": "s/s"
+    },
+    "g7": {
+        "pd1": "fr",
+        "pd2": "his",
+        "pd3": "eng",
+        "pd4": "math",
+        "pd5": "geog",
+        "pd6": "phn"
+    },
+    "g8": {
+        "pd1": "his",
+        "pd2": "eng",
+        "pd3": "math",
+        "pd4": "geog",
+        "pd5": "phn",
+        "pd6": "fr"
+    },
+    "g9": {
+        "pd1": "eng",
+        "pd2": "math",
+        "pd3": "his",
+        "pd4": "phn",
+        "pd5": "fr",
+        "pd6": "geog"
+    }
+}

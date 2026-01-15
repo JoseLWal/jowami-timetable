@@ -1,0 +1,50 @@
+{
+    "g4": {
+        "pd1": "read",
+        "pd2": "pe",
+        "pd3": "rme",
+        "pd4": "spl",
+        "pd5": "g/sc",
+        "pd6": "wrt"
+    },
+    "g5": {
+        "pd1": "pe",
+        "pd2": "rme",
+        "pd3": "read",
+        "pd4": "g/sc",
+        "pd5": "wrt",
+        "pd6": "spl"
+    },
+    "g6": {
+        "pd1": "rme",
+        "pd2": "read",
+        "pd3": "pe",
+        "pd4": "wrt",
+        "pd5": "spl",
+        "pd6": "g/sc"
+    },
+    "g7": {
+        "pd1": "math",
+        "pd2": "civ",
+        "pd3": "lit",
+        "pd4": "g/sc",
+        "pd5": "pe",
+        "pd6": "voc"
+    },
+    "g8": {
+        "pd1": "civ",
+        "pd2": "lit",
+        "pd3": "math",
+        "pd4": "pe",
+        "pd5": "voc",
+        "pd6": "g/sc"
+    },
+    "g9": {
+        "pd1": "lit",
+        "pd2": "math",
+        "pd3": "civ",
+        "pd4": "voc",
+        "pd5": "g/sc",
+        "pd6": "pe"
+    }
+}
